@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de alumnos</title>
+</head>
+<body onload="check()">
+  <h1>Lista de alumnos</h1>
+
+  <div id="contenedor"></div>
+  <br>
+  <button onclick="guardarAlus()">Guardar</button>
+
+  <script type="text/javascript">
+
+    var listaBase = [
+      { "apynom": "Silva Agustín", "id": "1", "presente": true },
+      { "apynom": "Chapa Pessini", "id": "2", "presente": false },
+      { "apynom": "Jugó Ezequiel", "id": "3", "presente": true },
+      { "apynom": "Romina Gomez", "id": "4", "presente": false },
+      { "apynom": "Jose Goku", "id": "5", "presente": true }
+    ];
+
+    var guardados = JSON.parse(localStorage.getItem("alumitos")) || [];
+
+    // Combina los nombres actuales del código con el estado "presente" guardado
+    var alumitos = listaBase.map(alu => {
+      var previo = guardados.find(g => g.id == alu.id);
+      return {
+        apynom: alu.apynom,
+        id: alu.id,
+        presente: previo ? previo.presente : alu.presente
+      };
+    });
+
+    function guardarAlus() {
+      window.localStorage.setItem("alumitos", JSON.stringify(alumitos));
+      alert("Asistencia guardada");
+    }
+
+    function crear() {
+      var contenedor = document.getElementById("contenedor");
+      contenedor.innerHTML = "";
+
+      alumitos.forEach(alumno => {
+        var newdivsito = document.createElement("div");
+        var newContentcito = document.createTextNode(alumno.apynom + " ");
+        var chk = Object.assign(document.createElement("input"), {
+          type: "checkbox",
+          id: alumno.id
+        });
+        chk.checked = alumno.presente;
+
+        chk.addEventListener("change", (event) => {
+          actualizar(alumno.id, event.target.checked);
+        });
+
+        newdivsito.appendChild(newContentcito);
+        newdivsito.appendChild(chk);
+        contenedor.appendChild(newdivsito);
+      });
+    }
+
+    function actualizar(n, evento) {
+      var quien = alumitos.findIndex(alu => n == alu.id);
+      if (quien !== -1) {
+        alumitos[quien].presente = evento;
+      }
+    }
+
+    function check() {
+      var rol = window.localStorage.getItem("rol");
+      if (rol != "preceptor") {
+        window.location.href = "./index.html";
+      } else {
+        crear();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Directivo</title>
+</head>
+<body onload="check()">
+  <h1>Área Directivo</h1>
+  <p>Acceso autorizado.</p>
+  <button onclick="cerrarSesion()">Cambiar rol / Salir</button>
+
+  <script type="text/javascript">
+    function check() {
+      var rol = window.localStorage.getItem("rol");
+      console.log(rol);
+      if (rol != "director") {
+        window.location.href = "./index.html";
+      }
+    }
+
+    function cerrarSesion() {
+      window.localStorage.removeItem("rol");
+      window.location.href = "./index.html";
+    }
+  </script>
+</body>
+</html>
